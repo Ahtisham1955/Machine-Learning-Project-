@@ -1,4 +1,4 @@
-"""Build an evidence-linked working draft from an already validated run.
+"""Build an evidence-linked student review report from a validated run.
 
 Does not train models, choose parameters or revisit test selection.
 """
@@ -334,20 +334,20 @@ def build(run, out):
     styles["Heading1"].spaceBefore = 12
     styles["Heading1"].keepWithNext = True
     doc = SimpleDocTemplate(
-        str(out / "powerco_report_WORKING_DRAFT.pdf"),
+        str(out / "PowerCo_Customer_Churn_Report.pdf"),
         pagesize=(595.28, 841.89),
         rightMargin=45,
         leftMargin=45,
         topMargin=45,
         bottomMargin=43,
-        title="PowerCo Customer Churn - Working Draft",
-        author="Student review required",
+        title="PowerCo Customer Churn - Student Review Copy",
+        author="CPS7008 student review copy",
     )
     story = []
     md = [
         "# PowerCo Customer Churn Prediction",
         "",
-        "AI-ASSISTED WORKING DRAFT - student review, reflection and declaration required.",
+        "STUDENT REVIEW COPY - complete the personal reflection and declarations before submission.",
         "",
         f"Run: `{run.relative_to(ROOT)}`. Main prose: {body_words} words; tables, captions, references and appendix excluded from this count.",
         "",
@@ -356,10 +356,10 @@ def build(run, out):
     ]
     story += [
         Paragraph("PowerCo Customer Churn Prediction", styles["Title"]),
-        Paragraph("CPS7008 Assessment 1 | AI-assisted working draft", styles["Heading2"]),
+        Paragraph("CPS7008 Assessment 1 | Student review copy", styles["Heading2"]),
         Paragraph(
             f"Run: {escape(str(run.relative_to(ROOT)))} | Body prose: {body_words} words.<br/>"
-            "Student review and declarations required; word-count scope unconfirmed.",
+            "Simple evidence-linked report based on the latest validated software run.",
             styles["BodyReport"],
         ),
         Paragraph(
@@ -537,8 +537,8 @@ def build(run, out):
         "manifest.json, split_assignments.csv and checksums.json identify source, data and outputs. "
         "legacy_reported_results.json preserves unverified earlier scores.",
         "Student tasks: confirm AI permission; read sources; review authorship; complete reflection/declaration; "
-        "seek cutoff clarification and genuine prior Git history. Submit the reviewed report separately from "
-        "the software ZIP. Do not submit this working draft unchanged.",
+        "seek cutoff clarification and genuine prior Git history. Complete the personal reflection, declarations "
+        "and final academic review before submission.",
     ]
     md += ["## 9. Appendices and Student Review", ""]
     for p in appendix:
@@ -549,7 +549,7 @@ def build(run, out):
         canvas.saveState()
         canvas.setFont("Helvetica", 7)
         canvas.setFillColor(colors.HexColor("#52646d"))
-        canvas.drawString(45, 24, "CPS7008 | WORKING DRAFT")
+        canvas.drawString(45, 24, "CPS7008 | STUDENT REVIEW COPY")
         canvas.drawRightString(550, 24, f"Page {document.page}")
         canvas.restoreState()
 
@@ -560,7 +560,7 @@ def build(run, out):
             dict(
                 body_word_count=body_words,
                 run=str(run.relative_to(ROOT)),
-                status="WORKING DRAFT - STUDENT REVIEW REQUIRED",
+                status="STUDENT REVIEW COPY - FINAL ACADEMIC REVIEW REQUIRED",
                 figure_count=6,
                 tables=3,
                 references_verified="17 November 2026",
