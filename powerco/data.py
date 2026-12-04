@@ -1,4 +1,4 @@
-"""Input schema and structural quality checks; no silent duplicate removal."""
+"""Input   schema and structural quality checks; no silent duplicate removal."""
 
 import pandas as pd
 
